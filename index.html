@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>استبيان القائد الألمعي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@700&family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+  <script>
+    tailwind.config = { theme: { extend: { fontFamily: {
+      sans: ['"Noto Sans Arabic"', 'Tahoma', 'sans-serif'],
+      naskh: ['"Noto Naskh Arabic"', 'serif']
+    } } } };
+  </script>
+  <style>
+    body { background: radial-gradient(1000px 600px at 90% -10%, #fef3c7 0%, transparent 60%),
+                        radial-gradient(900px 500px at -10% 20%, #d1fae5 0%, transparent 55%), #f8fafc; }
+    .view { animation: viewIn .45s cubic-bezier(.2,.9,.3,1.2) both; }
+    @keyframes viewIn { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: none; } }
+    .wiggle { animation: wiggle .5s ease-in-out; }
+    @keyframes wiggle { 0%,100%{transform:rotate(0)} 25%{transform:rotate(-4deg)} 75%{transform:rotate(4deg)} }
+    .stamp { animation: stamp .5s cubic-bezier(.2,1.8,.4,1) .5s both; }
+    @keyframes stamp { from { opacity: 0; transform: rotate(10deg) scale(2.4); } to { opacity: 1; transform: rotate(8deg) scale(1); } }
+    .seal { animation: spinIn .9s cubic-bezier(.2,1.4,.4,1) .2s both; }
+    @keyframes spinIn { from { opacity: 0; transform: rotate(-180deg) scale(.3); } to { opacity: 1; transform: none; } }
+    .crown { animation: bob 2.4s ease-in-out infinite; }
+    @keyframes bob { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
+    #no-btn { transition: left .28s cubic-bezier(.3,1.4,.5,1), top .28s cubic-bezier(.3,1.4,.5,1), transform .2s; }
+    :focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body class="text-slate-800 font-sans min-h-screen flex flex-col antialiased overflow-x-hidden">
+
+  <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-50 w-full h-full" aria-hidden="true"></canvas>
+
+  <header class="w-full bg-white/80 backdrop-blur border-b border-slate-200 px-4 sm:px-6 py-3 shadow-sm">
+    <div class="max-w-3xl mx-auto flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-slate-900 text-amber-300 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 11H5L3 7z"/></svg>
+        </div>
+        <div>
+          <p class="text-sm font-bold text-slate-900 leading-tight">إدارة الموارد البشرية</p>
+          <p class="text-xs text-slate-500 leading-tight">استطلاع رأي سري جداً</p>
+        </div>
+      </div>
+      <span id="page-indicator" class="px-3 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200">صفحة ١ من ٢</span>
+    </div>
+  </header>
+
+  <main class="flex-1 flex items-center justify-center px-4 py-8 sm:py-12">
+    <article class="w-full max-w-2xl bg-white rounded-3xl shadow-2xl shadow-slate-300/60 border border-slate-200/90 overflow-hidden">
+
+      <!-- ============ PAGE 1: THE QUESTION ============ -->
+      <section id="question-view" class="view px-5 sm:px-10 py-8 sm:py-10">
+        <div class="flex items-center gap-2 mb-4">
+          <span class="px-2.5 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold">استبيان سنوي إلزامي</span>
+          <span class="text-xs text-slate-500">مدته: ٣ ثواني تقريباً</span>
+        </div>
+
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 leading-snug mb-3">
+          سؤال واحد بس… <span class="text-slate-500 font-semibold">وإجابته معروفة</span>
+        </h1>
+        <p class="text-slate-600 text-base leading-loose mb-6">
+          في إطار حرص الإدارة على الشفافية الكاملة وحرية التعبير المطلقة، نرجو منك الإجابة بكل صراحة وأمانة على السؤال التالي.
+          <span class="text-slate-500">(إجابتك مش هتأثر على تقييمك السنوي… غالباً)</span>
+        </p>
+
+        <div class="relative bg-gradient-to-br from-amber-50 to-white border-2 border-amber-200 rounded-2xl p-6 sm:p-8 mb-8 text-center">
+          <svg class="crown w-12 h-12 mx-auto mb-3 text-amber-500" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 11H5L3 7zm2 13h14v1.5H5V20z"/></svg>
+          <p class="text-xl sm:text-2xl font-bold text-slate-900 leading-relaxed">
+            هل مدير الموارد البشرية
+            <span class="font-naskh text-amber-600 text-2xl sm:text-3xl">قائد ألمعي عظيم</span>؟
+          </p>
+          <p class="text-sm text-slate-500 mt-3">اختر إجابة واحدة فقط (يُفضّل الصحيحة)</p>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-4 min-h-[60px]">
+          <button id="yes-btn" type="button"
+            class="px-9 py-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white font-bold text-lg shadow-lg shadow-emerald-600/25 transition-all duration-300 cursor-pointer select-none">
+            نعم، طبعاً!
+          </button>
+          <div id="no-btn-slot" class="inline-flex">
+            <button id="no-btn" type="button" tabindex="-1" aria-hidden="true"
+              class="px-7 py-4 rounded-2xl bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold text-base border border-slate-300 shadow-sm cursor-pointer select-none whitespace-nowrap">
+              لا
+            </button>
+          </div>
+        </div>
+
+        <div id="counter-wrapper" class="mt-8 pt-4 border-t border-slate-100 text-center transition-all duration-300 opacity-0 h-0 overflow-hidden" aria-live="polite">
+          <p id="counter-text" class="text-sm font-semibold text-slate-500"></p>
+        </div>
+      </section>
+
+      <!-- ============ PAGE 2: THE RESULT ============ -->
+      <section id="result-view" class="hidden px-5 sm:px-10 py-8 sm:py-10">
+        <div class="text-center mb-6">
+          <div class="seal w-24 h-24 mx-auto mb-4 rounded-full bg-gradient-to-br from-amber-300 to-amber-500 text-white flex items-center justify-center shadow-lg shadow-amber-500/30 ring-8 ring-amber-100">
+            <svg class="w-12 h-12" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 11H5L3 7zm2 13h14v1.5H5V20z"/></svg>
+          </div>
+          <span class="inline-block px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold mb-2">تم تسجيل إجابتك بنجاح</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 leading-snug">
+            شكراً لصراحتك
+            <span class="font-naskh text-amber-600">المعهودة!</span>
+          </h2>
+          <p class="text-slate-600 text-base mt-2 max-w-md mx-auto leading-loose">
+            وبكده يكون ثبت علمياً وبالإجماع أن مدير الموارد البشرية قائد ألمعي عظيم، وده مش رأينا… ده رأيك إنت.
+          </p>
+        </div>
+
+        <!-- Certificate -->
+        <div class="relative border-2 border-dashed border-amber-300 bg-amber-50/40 rounded-2xl p-5 sm:p-6 mb-6">
+          <div class="stamp absolute -top-4 left-4 px-3 py-1 rounded-md border-2 border-red-500 text-red-600 text-sm font-extrabold bg-white/95">معتمد رسمياً</div>
+          <h3 class="text-sm font-bold text-slate-800 mb-4">نتائج الاستبيان النهائية</h3>
+
+          <div class="mb-5">
+            <div class="flex items-center justify-between text-sm font-semibold mb-1.5">
+              <span class="text-slate-700">نسبة الموافقة على العبقرية</span>
+              <span id="pct" class="text-emerald-700 tabular-nums">٠٪</span>
+            </div>
+            <div class="h-3 rounded-full bg-slate-200 overflow-hidden">
+              <div id="pct-bar" class="h-full rounded-full bg-gradient-to-l from-emerald-500 to-amber-400" style="width:0%; transition: width 1.6s cubic-bezier(.2,.9,.3,1)"></div>
+            </div>
+          </div>
+
+          <dl class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+            <div class="bg-white p-3.5 rounded-xl border border-slate-200">
+              <dt class="text-xs font-semibold text-slate-500">محاولات الضغط على "لا"</dt>
+              <dd id="final-attempts" class="mt-1 font-bold text-slate-900"></dd>
+            </div>
+            <div class="bg-white p-3.5 rounded-xl border border-slate-200">
+              <dt class="text-xs font-semibold text-slate-500">تصنيفك الوظيفي الجديد</dt>
+              <dd id="final-rank" class="mt-1 font-bold text-slate-900"></dd>
+            </div>
+            <div class="bg-white p-3.5 rounded-xl border border-slate-200">
+              <dt class="text-xs font-semibold text-slate-500">مستوى الولاء</dt>
+              <dd id="final-loyalty" class="mt-1 font-bold text-emerald-700"></dd>
+            </div>
+            <div class="bg-white p-3.5 rounded-xl border border-slate-200">
+              <dt class="text-xs font-semibold text-slate-500">المكافأة</dt>
+              <dd class="mt-1 font-bold text-slate-900">شكر شفهي (غير قابل للصرف)</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-3 border-t border-slate-100">
+          <p class="text-xs text-slate-500 text-center sm:text-right">تم حفظ نسخة من إجابتك في ملفك الشخصي… للذكرى.</p>
+          <button id="reset-btn" type="button" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100 border border-slate-300 transition-colors cursor-pointer shrink-0">إعادة الاستبيان</button>
+        </div>
+      </section>
+
+    </article>
+  </main>
+
+  <footer class="w-full py-4 px-4 text-center text-xs text-slate-500">
+    © ٢٠٢٦ إدارة الموارد البشرية · مبادرة "الرأي الحر الإجباري"
+  </footer>
+
+  <script>
+  (function () {
+    'use strict';
+    const $ = (id) => document.getElementById(id);
+    const qView = $('question-view'), rView = $('result-view');
+    const yesBtn = $('yes-btn'), noBtn = $('no-btn'), noSlot = $('no-btn-slot');
+    const counterWrap = $('counter-wrapper'), counterText = $('counter-text');
+    const canvas = $('confetti-canvas');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const toAr = (n) => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+
+    // الرسائل العشر اللي بتظهر لما يحاول يدوس "لا"
+    const noLabels = [
+      'لا',
+      'متأكد؟ فكّر تاني',
+      'الزرار ده تحت الصيانة',
+      'اختيار مخالف لسياسة الموارد البشرية',
+      'تم رفع إجابتك للتقييم السنوي',
+      'خطأ 404: كلمة "لا" غير موجودة',
+      'المدير شايفك على فكرة',
+      'الزرار ده واخد إجازة سنوية',
+      'محتاج موافقة مدير الموارد البشرية… اللي هو أنا',
+      'إجابة خاطئة، حاول مرة أخرى',
+      'استسلم ودوس نعم'
+    ];
+
+    let escapes = 0, escaped = false, lastTime = 0;
+
+    function overlap(a, b, buf) {
+      return !(a.right + buf < b.left || a.left - buf > b.right || a.bottom + buf < b.top || a.top - buf > b.bottom);
+    }
+
+    function runAway(e) {
+      if (e && (e.type === 'touchstart' || e.type === 'mousedown' || e.type === 'click')) e.preventDefault();
+      const now = Date.now(); if (now - lastTime < 45) return; lastTime = now;
+      escapes++;
+      // دورة على الرسائل العشر بعد أول مرة
+      noBtn.textContent = noLabels[1 + ((escapes - 1) % (noLabels.length - 1))];
+
+      if (!escaped) {
+        const r = noBtn.getBoundingClientRect();
+        noSlot.style.width = '0px'; noSlot.style.overflow = 'hidden';
+        document.body.appendChild(noBtn);
+        Object.assign(noBtn.style, { position: 'fixed', zIndex: '40', left: r.left + 'px', top: r.top + 'px', margin: '0' });
+        void noBtn.offsetWidth; escaped = true;
+      }
+
+      const pad = 16, w = noBtn.offsetWidth, h = noBtn.offsetHeight, vw = innerWidth, vh = innerHeight;
+      const minX = pad, maxX = Math.max(minX, vw - w - pad), minY = pad + 56, maxY = Math.max(minY, vh - h - pad);
+      const yr = yesBtn.getBoundingClientRect(), cur = noBtn.getBoundingClientRect();
+      const minJump = Math.min(vw, vh) * 0.22;
+      let bx = minX, by = minY, best = -Infinity;
+      for (let i = 0; i < 45; i++) {
+        const x = minX + Math.random() * (maxX - minX), y = minY + Math.random() * (maxY - minY);
+        const hit = overlap({ left: x, top: y, right: x + w, bottom: y + h }, yr, 28);
+        const d = Math.hypot(x - cur.left, y - cur.top);
+        if (!hit && d >= minJump) { bx = x; by = y; break; }
+        const s = (hit ? -1000 : 0) + d;
+        if (s > best) { best = s; bx = x; by = y; }
+      }
+      noBtn.style.left = Math.round(bx) + 'px';
+      noBtn.style.top = Math.round(by) + 'px';
+      noBtn.style.transform = `rotate(${(Math.random() * 14 - 7).toFixed(1)}deg)`;
+
+      if (escapes >= 2) {
+        const s = 1 + Math.min(escapes - 1, 8) * 0.03;
+        yesBtn.style.transform = `scale(${s.toFixed(2)})`;
+        yesBtn.style.boxShadow = `0 10px ${Math.min(14 + escapes * 3, 36)}px rgba(16,185,129,${Math.min(0.3 + escapes * 0.04, 0.6).toFixed(2)})`;
+        if (escapes % 3 === 0) { yesBtn.classList.remove('wiggle'); void yesBtn.offsetWidth; yesBtn.classList.add('wiggle'); }
+
+        let quip = 'الإدارة مقدّرة إصرارك';
+        if (escapes >= 10) quip = 'كده إنت بتتمرّن مش بتجاوب';
+        else if (escapes >= 7) quip = 'لياقتك عالية… بس دوس نعم';
+        else if (escapes >= 4) quip = 'الموضوع ده هيتذكر في التقييم السنوي';
+        counterText.textContent = `محاولات الهروب: ${toAr(escapes)} — ${quip}`;
+        counterWrap.classList.remove('opacity-0', 'h-0', 'overflow-hidden');
+      }
+    }
+
+    noBtn.addEventListener('mouseenter', runAway);
+    noBtn.addEventListener('mousedown', runAway);
+    noBtn.addEventListener('touchstart', runAway, { passive: false });
+    noBtn.addEventListener('click', runAway);
+    noBtn.addEventListener('focus', () => { noBtn.blur(); runAway(); });
+
+    function rankFor(n) {
+      if (n === 0) return 'موظف مثالي';
+      if (n <= 3) return 'موظف متردد قليلاً';
+      if (n <= 7) return 'تحت الملاحظة';
+      return 'عدّاء ماراثون معتمد';
+    }
+    function loyaltyFor(n) {
+      const v = Math.max(51, 100 - n * 5);
+      return `${toAr(v)}٪` + (n === 0 ? ' — ممتاز' : ' — قابل للتحسين');
+    }
+
+    yesBtn.addEventListener('click', () => {
+      noBtn.classList.add('hidden');
+      qView.classList.add('hidden');
+      rView.classList.remove('hidden', 'view'); void rView.offsetWidth; rView.classList.add('view');
+      $('page-indicator').textContent = 'صفحة ٢ من ٢';
+      $('final-attempts').textContent = escapes === 0 ? 'صفر (برافو عليك)' : `${toAr(escapes)} (تم التسجيل)`;
+      $('final-rank').textContent = rankFor(escapes);
+      $('final-loyalty').textContent = loyaltyFor(escapes);
+      animatePct();
+      launchConfetti();
+      window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+    });
+
+    function animatePct() {
+      const bar = $('pct-bar'), label = $('pct');
+      bar.style.width = '0%'; label.textContent = '٠٪';
+      requestAnimationFrame(() => { bar.style.width = '100%'; });
+      if (reduceMotion) { label.textContent = '١٠٠٪'; return; }
+      const start = performance.now(), dur = 1600;
+      (function step(t) {
+        const p = Math.min(1, (t - start) / dur);
+        label.textContent = toAr(Math.round(100 * (1 - Math.pow(1 - p, 3)))) + '٪';
+        if (p < 1) requestAnimationFrame(step);
+      })(start);
+    }
+
+    $('reset-btn').addEventListener('click', () => {
+      stopConfetti();
+      escapes = 0; escaped = false; lastTime = 0;
+      noBtn.textContent = noLabels[0];
+      ['position', 'zIndex', 'left', 'top', 'margin', 'transform'].forEach(p => noBtn.style[p] = '');
+      noBtn.classList.remove('hidden');
+      noSlot.style.width = ''; noSlot.style.overflow = '';
+      noSlot.appendChild(noBtn);
+      yesBtn.style.transform = ''; yesBtn.style.boxShadow = '';
+      counterWrap.classList.add('opacity-0', 'h-0', 'overflow-hidden');
+      rView.classList.add('hidden');
+      qView.classList.remove('hidden', 'view'); void qView.offsetWidth; qView.classList.add('view');
+      $('page-indicator').textContent = 'صفحة ١ من ٢';
+      yesBtn.focus();
+    });
+
+    window.addEventListener('resize', () => {
+      canvas.width = innerWidth; canvas.height = innerHeight;
+      if (!escaped || noBtn.classList.contains('hidden')) return;
+      const pad = 16;
+      noBtn.style.left = Math.min(Math.max(parseFloat(noBtn.style.left) || pad, pad), Math.max(pad, innerWidth - noBtn.offsetWidth - pad)) + 'px';
+      noBtn.style.top = Math.min(Math.max(parseFloat(noBtn.style.top) || pad, pad), Math.max(pad, innerHeight - noBtn.offsetHeight - pad)) + 'px';
+    });
+
+    // ---------- confetti ----------
+    let animId = null;
+    function launchConfetti() {
+      if (reduceMotion) return;
+      stopConfetti();
+      canvas.width = innerWidth; canvas.height = innerHeight;
+      const ctx = canvas.getContext('2d'); if (!ctx) return;
+      const colors = ['#10b981', '#f59e0b', '#fbbf24', '#ec4899', '#3b82f6', '#8b5cf6', '#ef4444'];
+      const n = innerWidth < 640 ? 110 : 180, parts = [];
+      for (let i = 0; i < n; i++) {
+        const left = i % 2 === 0;
+        parts.push({ x: left ? -10 : canvas.width + 10, y: canvas.height * (0.55 + Math.random() * 0.3),
+          w: 6 + Math.random() * 7, h: 4 + Math.random() * 5, c: colors[i % colors.length],
+          vx: (left ? 1 : -1) * (5 + Math.random() * 9), vy: -(9 + Math.random() * 9),
+          g: 0.22 + Math.random() * 0.08, r: Math.random() * 360, rs: (Math.random() - 0.5) * 12, o: 1 });
+      }
+      const start = performance.now(), dur = 4200;
+      (function frame(now) {
+        const t = now - start; let active = 0;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (const p of parts) {
+          p.vx *= 0.985; p.vy = p.vy * 0.985 + p.g; p.x += p.vx; p.y += p.vy; p.r += p.rs;
+          if (t > dur * 0.65) p.o = Math.max(0, 1 - (t - dur * 0.65) / (dur * 0.35));
+          if (p.y < canvas.height + 30 && p.o > 0.01) {
+            active++; ctx.save(); ctx.globalAlpha = p.o; ctx.translate(p.x, p.y); ctx.rotate(p.r * Math.PI / 180);
+            ctx.fillStyle = p.c; ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); ctx.restore();
+          }
+        }
+        if (active && t < dur + 500) animId = requestAnimationFrame(frame); else stopConfetti();
+      })(start);
+    }
+    function stopConfetti() {
+      if (animId !== null) { cancelAnimationFrame(animId); animId = null; }
+      const ctx = canvas.getContext('2d'); if (ctx) ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+  })();
+  </script>
+</body>
+</html>
