@@ -3,7 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>استبيان القائد الألمعي</title>
+  <title>بوابة تقييم القيادات | استطلاع الرأي الرسمي لتقييم مدير الإدارة</title>
+  <meta name="description" content="دعوة رسمية للمشاركة في استطلاع تقييم أداء مدير الإدارة. سجّل دخولك وشارك برأيك — المشاركة سرية وتستغرق أقل من دقيقة." />
+  <meta property="og:title" content="بوابة تقييم القيادات — استطلاع الرأي الرسمي" />
+  <meta property="og:description" content="أنت مدعو لتقييم أداء مدير إدارتك. سجّل دخولك وشارك برأيك بكل سرية." />
+  <meta property="og:type" content="website" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@700&family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -27,7 +31,7 @@
     @keyframes spinIn { from { opacity: 0; transform: rotate(-180deg) scale(.3); } to { opacity: 1; transform: none; } }
     .crown { animation: bob 2.4s ease-in-out infinite; }
     @keyframes bob { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
-    #no-btn { transition: left .28s cubic-bezier(.3,1.4,.5,1), top .28s cubic-bezier(.3,1.4,.5,1), transform .2s; }
+    #no-btn { transition: left .28s cubic-bezier(.3,1.4,.5,1), top .28s cubic-bezier(.3,1.4,.5,1), transform .2s; max-width: min(18rem, calc(100vw - 2rem)); }
     :focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
@@ -45,27 +49,97 @@
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 11H5L3 7z"/></svg>
         </div>
         <div>
-          <p class="text-sm font-bold text-slate-900 leading-tight">إدارة الموارد البشرية</p>
-          <p class="text-xs text-slate-500 leading-tight">استطلاع رأي سري جداً</p>
+          <p id="brand-title" class="text-sm font-bold text-slate-900 leading-tight">بوابة تقييم القيادات</p>
+          <p id="brand-sub" class="text-xs text-slate-500 leading-tight">استطلاع الرأي الرسمي · سري</p>
         </div>
       </div>
-      <span id="page-indicator" class="px-3 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200">صفحة ١ من ٢</span>
+      <span id="page-indicator" class="px-3 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200">صفحة ١ من ٣</span>
     </div>
   </header>
 
   <main class="flex-1 flex items-center justify-center px-4 py-8 sm:py-12">
     <article class="w-full max-w-2xl bg-white rounded-3xl shadow-2xl shadow-slate-300/60 border border-slate-200/90 overflow-hidden">
 
-      <!-- ============ PAGE 1: THE QUESTION ============ -->
-      <section id="question-view" class="view px-5 sm:px-10 py-8 sm:py-10">
+      <!-- ============ PAGE 1: LOGIN / INVITATION ============ -->
+      <section id="login-view" class="view px-5 sm:px-10 py-8 sm:py-10">
+        <div class="flex items-center gap-2 mb-4">
+          <span class="px-2.5 py-0.5 rounded-md bg-slate-900 text-amber-300 text-xs font-bold">دعوة رسمية</span>
+          <span class="text-xs text-slate-500">مدة المشاركة: أقل من دقيقة</span>
+        </div>
+
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 leading-snug mb-3">
+          أنت مدعو للمشاركة في استطلاع تقييم أداء <span class="text-amber-600">مدير الإدارة</span>
+        </h1>
+        <p class="text-slate-600 text-base leading-loose mb-7">
+          حرصاً على تطوير بيئة العمل وتعزيز ثقافة الشفافية، يسعدنا دعوتك لإبداء رأيك في قيادة إدارتك.
+          سجّل دخولك للبدء — رأيك يُحدث فرقاً.
+        </p>
+
+        <form id="login-form" novalidate class="space-y-5">
+          <div>
+            <label for="dept" class="block text-sm font-bold text-slate-800 mb-1.5">الإدارة <span class="text-red-600" aria-hidden="true">*</span></label>
+            <input id="dept" name="dept" type="text" list="dept-list" autocomplete="off" required maxlength="40"
+              aria-describedby="dept-help dept-error"
+              class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-base text-slate-900 focus:border-amber-500 focus:ring-2 focus:ring-amber-200 outline-none transition-colors"
+              placeholder="مثال: المالية" />
+            <datalist id="dept-list">
+              <option value="الموارد البشرية"></option>
+              <option value="المالية"></option>
+              <option value="تكنولوجيا المعلومات"></option>
+              <option value="المشتريات"></option>
+              <option value="الشؤون الإدارية"></option>
+              <option value="الشؤون القانونية"></option>
+              <option value="التسويق"></option>
+              <option value="المبيعات"></option>
+              <option value="العمليات"></option>
+              <option value="البرامج"></option>
+              <option value="خدمة العملاء"></option>
+              <option value="المراجعة الداخلية"></option>
+              <option value="العلاقات العامة"></option>
+              <option value="التدريب والتطوير"></option>
+            </datalist>
+            <p id="dept-help" class="text-xs text-slate-500 mt-1.5">اختر من القائمة أو اكتب اسم إدارتك.</p>
+            <p id="dept-error" class="hidden text-sm font-semibold text-red-600 mt-1.5" role="alert">من فضلك اكتب اسم الإدارة للمتابعة.</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="mgr" class="block text-sm font-bold text-slate-800 mb-1.5">اسم مدير الإدارة <span class="font-normal text-slate-500">(اختياري)</span></label>
+              <input id="mgr" name="mgr" type="text" autocomplete="off" maxlength="40"
+                class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-base text-slate-900 focus:border-amber-500 focus:ring-2 focus:ring-amber-200 outline-none transition-colors"
+                placeholder="مثال: أ. أحمد" />
+            </div>
+            <div>
+              <label for="me" class="block text-sm font-bold text-slate-800 mb-1.5">اسمك <span class="font-normal text-slate-500">(اختياري)</span></label>
+              <input id="me" name="me" type="text" autocomplete="off" maxlength="40"
+                class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-base text-slate-900 focus:border-amber-500 focus:ring-2 focus:ring-amber-200 outline-none transition-colors"
+                placeholder="يظهر في شهادة المشاركة" />
+            </div>
+          </div>
+
+          <button type="submit"
+            class="w-full px-6 py-4 rounded-2xl bg-slate-900 hover:bg-slate-800 active:bg-black text-white font-bold text-base sm:text-lg shadow-lg shadow-slate-900/20 transition-colors cursor-pointer flex items-center justify-center gap-2">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4M10 17l-5-5 5-5M5 12h12"/></svg>
+            تسجيل الدخول وبدء الاستطلاع
+          </button>
+
+          <p class="flex items-start gap-2 text-xs text-slate-500 leading-relaxed">
+            <svg class="w-4 h-4 shrink-0 mt-0.5 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4z"/></svg>
+            لا نطلب كلمة مرور، ولا يتم إرسال أو حفظ أي بيانات — كل شيء يبقى على جهازك فقط.
+          </p>
+        </form>
+      </section>
+
+      <!-- ============ PAGE 2: THE QUESTION ============ -->
+      <section id="question-view" class="hidden px-5 sm:px-10 py-8 sm:py-10">
         <div class="flex items-center gap-2 mb-4">
           <span class="px-2.5 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold">استبيان سنوي إلزامي</span>
           <span class="text-xs text-slate-500">مدته: ٣ ثواني تقريباً</span>
         </div>
 
-        <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 leading-snug mb-3">
-          سؤال واحد بس… <span class="text-slate-500 font-semibold">وإجابته معروفة</span>
-        </h1>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 leading-snug mb-3">
+          <span id="greet">سؤال واحد بس…</span> <span class="text-slate-500 font-semibold">وإجابته معروفة</span>
+        </h2>
         <p class="text-slate-600 text-base leading-loose mb-6">
           في إطار حرص الإدارة على الشفافية الكاملة وحرية التعبير المطلقة، نرجو منك الإجابة بكل صراحة وأمانة على السؤال التالي.
           <span class="text-slate-500">(إجابتك مش هتأثر على تقييمك السنوي… غالباً)</span>
@@ -74,7 +148,7 @@
         <div class="relative bg-gradient-to-br from-amber-50 to-white border-2 border-amber-200 rounded-2xl p-6 sm:p-8 mb-8 text-center">
           <svg class="crown w-12 h-12 mx-auto mb-3 text-amber-500" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 11H5L3 7zm2 13h14v1.5H5V20z"/></svg>
           <p class="text-xl sm:text-2xl font-bold text-slate-900 leading-relaxed">
-            هل مدير الموارد البشرية
+            هل <span id="q-subject">مدير الإدارة</span>
             <span class="font-naskh text-amber-600 text-2xl sm:text-3xl">قائد ألمعي عظيم</span>؟
           </p>
           <p class="text-sm text-slate-500 mt-3">اختر إجابة واحدة فقط (يُفضّل الصحيحة)</p>
@@ -87,7 +161,7 @@
           </button>
           <div id="no-btn-slot" class="inline-flex">
             <button id="no-btn" type="button" tabindex="-1" aria-hidden="true"
-              class="px-7 py-4 rounded-2xl bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold text-base border border-slate-300 shadow-sm cursor-pointer select-none whitespace-nowrap">
+              class="px-7 py-4 rounded-2xl bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold text-base border border-slate-300 shadow-sm cursor-pointer select-none text-center leading-snug">
               لا
             </button>
           </div>
@@ -98,7 +172,7 @@
         </div>
       </section>
 
-      <!-- ============ PAGE 2: THE RESULT ============ -->
+      <!-- ============ PAGE 3: THE RESULT ============ -->
       <section id="result-view" class="hidden px-5 sm:px-10 py-8 sm:py-10">
         <div class="text-center mb-6">
           <div class="seal w-24 h-24 mx-auto mb-4 rounded-full bg-gradient-to-br from-amber-300 to-amber-500 text-white flex items-center justify-center shadow-lg shadow-amber-500/30 ring-8 ring-amber-100">
@@ -110,14 +184,14 @@
             <span class="font-naskh text-amber-600">المعهودة!</span>
           </h2>
           <p class="text-slate-600 text-base mt-2 max-w-md mx-auto leading-loose">
-            وبكده يكون ثبت علمياً وبالإجماع أن مدير الموارد البشرية قائد ألمعي عظيم، وده مش رأينا… ده رأيك إنت.
+            وبكده يكون ثبت علمياً وبالإجماع أن <span id="r-subject">مدير الإدارة</span> قائد ألمعي عظيم، وده مش رأينا… ده رأيك إنت.
           </p>
         </div>
 
         <!-- Certificate -->
         <div class="relative border-2 border-dashed border-amber-300 bg-amber-50/40 rounded-2xl p-5 sm:p-6 mb-6">
           <div class="stamp absolute -top-4 left-4 px-3 py-1 rounded-md border-2 border-red-500 text-red-600 text-sm font-extrabold bg-white/95">معتمد رسمياً</div>
-          <h3 class="text-sm font-bold text-slate-800 mb-4">نتائج الاستبيان النهائية</h3>
+          <h3 class="text-sm font-bold text-slate-800 mb-4">نتائج الاستبيان النهائية<span id="cert-name" class="text-slate-500 font-semibold"></span></h3>
 
           <div class="mb-5">
             <div class="flex items-center justify-between text-sm font-semibold mb-1.5">
@@ -151,45 +225,126 @@
 
         <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-3 border-t border-slate-100">
           <p class="text-xs text-slate-500 text-center sm:text-right">تم حفظ نسخة من إجابتك في ملفك الشخصي… للذكرى.</p>
-          <button id="reset-btn" type="button" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100 border border-slate-300 transition-colors cursor-pointer shrink-0">إعادة الاستبيان</button>
+          <div class="flex flex-wrap justify-center gap-2 shrink-0">
+            <button id="share-btn" type="button" class="px-4 py-2.5 rounded-xl text-sm font-bold text-white bg-amber-600 hover:bg-amber-700 transition-colors cursor-pointer">ادعُ زملاءك للمشاركة</button>
+            <button id="reset-btn" type="button" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100 border border-slate-300 transition-colors cursor-pointer">إعادة الاستبيان</button>
+            <button id="logout-btn" type="button" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100 border border-slate-300 transition-colors cursor-pointer">تغيير الإدارة</button>
+          </div>
         </div>
+        <p id="share-status" class="text-xs text-emerald-700 font-semibold text-center mt-3 min-h-[1rem]" aria-live="polite"></p>
       </section>
 
     </article>
   </main>
 
   <footer class="w-full py-4 px-4 text-center text-xs text-slate-500">
-    © ٢٠٢٦ إدارة الموارد البشرية · مبادرة "الرأي الحر الإجباري"
+    © ٢٠٢٦ <span id="footer-dept">بوابة تقييم القيادات</span> · مبادرة "الرأي الحر الإجباري"
   </footer>
 
   <script>
   (function () {
     'use strict';
     const $ = (id) => document.getElementById(id);
-    const qView = $('question-view'), rView = $('result-view');
+    const lView = $('login-view'), qView = $('question-view'), rView = $('result-view');
     const yesBtn = $('yes-btn'), noBtn = $('no-btn'), noSlot = $('no-btn-slot');
     const counterWrap = $('counter-wrapper'), counterText = $('counter-text');
     const canvas = $('confetti-canvas');
+    const deptIn = $('dept'), mgrIn = $('mgr'), meIn = $('me'), deptErr = $('dept-error');
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const toAr = (n) => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
 
-    // الرسائل العشر اللي بتظهر لما يحاول يدوس "لا"
+    // بيانات الجلسة: الإدارة + اسم المدير + اسم المشارك
+    let ctx = { dept: '', mgr: '', me: '' };
+    const deptName = () => 'إدارة ' + ctx.dept;                       // "إدارة المالية"
+    const mgrTitle = () => 'مدير ' + deptName();                     // "مدير إدارة المالية"
+    const subject = () => ctx.mgr ? `${ctx.mgr}، ${mgrTitle()}،` : mgrTitle();
+
+    // رسائل زرار "لا" — {mgr} = مدير الإدارة
     const noLabels = [
       'لا',
       'متأكد؟ فكّر تاني',
       'الزرار ده تحت الصيانة',
-      'اختيار مخالف لسياسة الموارد البشرية',
+      'اختيار مخالف لسياسة الإدارة',
       'تم رفع إجابتك للتقييم السنوي',
       'خطأ 404: كلمة "لا" غير موجودة',
       'المدير شايفك على فكرة',
       'الزرار ده واخد إجازة سنوية',
-      'محتاج موافقة مدير الموارد البشرية… اللي هو أنا',
+      'محتاج موافقة {mgr}… اللي هو أنا',
       'إجابة خاطئة، حاول مرة أخرى',
+      'الزرار ده مش متاح في باقتك',
+      'الرد على "لا" بياخد ٧ لـ ١٠ أيام عمل',
+      'السيستم واقع، تعالى بكرة',
+      'تم تحويل طلبك للشؤون القانونية',
+      '"لا"؟ ده لفظ غير مهني',
+      'محتاج ختم النسر الأول',
+      'روح الشباك اللي جنبه',
+      'الموظف المختص في إجازة',
+      'الزرار ده محجوز لكبار الزوار',
+      'ده زرار ديكور على فكرة',
+      'فاتك الميعاد، التقديم انتهى',
+      'الواي فاي فاصل على "لا" بس',
+      'إنت عارف إن ده متسجّل؟',
+      'خصم يوم… بهزر… يمكن',
+      'عيب كده، ده مديرك',
+      'هتبص له إزاي في الاجتماع الجاي؟',
+      'الزرار ده عليه حظر من {mgr}',
+      'ما تتعبش نفسك، مش هتلحقني',
+      'لو دوست هنا هيطلعلك شغل زيادة',
+      'الزرار نزل يجيب فطار',
+      'الزرار شغّال من البيت النهارده',
+      'اتصل بالدعم الفني… مش هيردّوا',
+      'تم إضافة اسمك لقائمة "المترددين"',
+      'إيدك تقيلة النهارده… ريّح شوية',
+      'ده آخر تحذير… للمرة العاشرة',
       'استسلم ودوس نعم'
     ];
+    const label = (i) => noLabels[i].replace(/\{mgr\}/g, mgrTitle());
 
     let escapes = 0, escaped = false, lastTime = 0;
 
+    // ---------- login ----------
+    const params = new URLSearchParams(location.search);
+    if (params.get('dept')) deptIn.value = params.get('dept').slice(0, 40);
+    if (params.get('mgr')) mgrIn.value = params.get('mgr').slice(0, 40);
+
+    const clean = (s) => s.replace(/\s+/g, ' ').trim();
+    function validateDept() {
+      const ok = clean(deptIn.value).replace(/^إدارة\s*/, '').length > 0;
+      deptErr.classList.toggle('hidden', ok);
+      deptIn.setAttribute('aria-invalid', ok ? 'false' : 'true');
+      deptIn.classList.toggle('border-red-500', !ok);
+      deptIn.classList.toggle('border-slate-300', ok);
+      return ok;
+    }
+    deptIn.addEventListener('blur', () => { if (deptIn.value) validateDept(); });
+    deptIn.addEventListener('input', () => { if (!deptErr.classList.contains('hidden')) validateDept(); });
+
+    function showView(v, page) {
+      [lView, qView, rView].forEach(x => x.classList.add('hidden'));
+      v.classList.remove('hidden', 'view'); void v.offsetWidth; v.classList.add('view');
+      $('page-indicator').textContent = `صفحة ${toAr(page)} من ٣`;
+      window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+    }
+
+    $('login-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!validateDept()) { deptIn.focus(); return; }
+      ctx = {
+        dept: clean(deptIn.value).replace(/^إدارة\s*/, ''),
+        mgr: clean(mgrIn.value),
+        me: clean(meIn.value)
+      };
+      $('q-subject').textContent = subject();
+      $('r-subject').textContent = subject();
+      $('greet').textContent = ctx.me ? `أهلاً ${ctx.me}، سؤال واحد بس…` : 'سؤال واحد بس…';
+      $('brand-sub').textContent = `استطلاع ${deptName()} · سري`;
+      $('footer-dept').textContent = deptName();
+      $('cert-name').textContent = ctx.me ? ` — ${ctx.me}` : '';
+      resetQuestion();
+      showView(qView, 2);
+    });
+
+    // ---------- runaway "No" ----------
     function overlap(a, b, buf) {
       return !(a.right + buf < b.left || a.left - buf > b.right || a.bottom + buf < b.top || a.top - buf > b.bottom);
     }
@@ -198,8 +353,7 @@
       if (e && (e.type === 'touchstart' || e.type === 'mousedown' || e.type === 'click')) e.preventDefault();
       const now = Date.now(); if (now - lastTime < 45) return; lastTime = now;
       escapes++;
-      // دورة على الرسائل العشر بعد أول مرة
-      noBtn.textContent = noLabels[1 + ((escapes - 1) % (noLabels.length - 1))];
+      noBtn.textContent = label(1 + ((escapes - 1) % (noLabels.length - 1)));
 
       if (!escaped) {
         const r = noBtn.getBoundingClientRect();
@@ -233,7 +387,10 @@
         if (escapes % 3 === 0) { yesBtn.classList.remove('wiggle'); void yesBtn.offsetWidth; yesBtn.classList.add('wiggle'); }
 
         let quip = 'الإدارة مقدّرة إصرارك';
-        if (escapes >= 10) quip = 'كده إنت بتتمرّن مش بتجاوب';
+        if (escapes >= 35) quip = 'خلّصت كل الرسائل… إنت بطل، بس دوس نعم';
+        else if (escapes >= 25) quip = 'المدير بقى حافظ اسمك';
+        else if (escapes >= 15) quip = 'تم فتح تحقيق إداري… بهزر';
+        else if (escapes >= 10) quip = 'كده إنت بتتمرّن مش بتجاوب';
         else if (escapes >= 7) quip = 'لياقتك عالية… بس دوس نعم';
         else if (escapes >= 4) quip = 'الموضوع ده هيتذكر في التقييم السنوي';
         counterText.textContent = `محاولات الهروب: ${toAr(escapes)} — ${quip}`;
@@ -251,7 +408,8 @@
       if (n === 0) return 'موظف مثالي';
       if (n <= 3) return 'موظف متردد قليلاً';
       if (n <= 7) return 'تحت الملاحظة';
-      return 'عدّاء ماراثون معتمد';
+      if (n <= 20) return 'عدّاء ماراثون معتمد';
+      return 'بطل العالم في الهروب من الحقيقة';
     }
     function loyaltyFor(n) {
       const v = Math.max(51, 100 - n * 5);
@@ -260,31 +418,29 @@
 
     yesBtn.addEventListener('click', () => {
       noBtn.classList.add('hidden');
-      qView.classList.add('hidden');
-      rView.classList.remove('hidden', 'view'); void rView.offsetWidth; rView.classList.add('view');
-      $('page-indicator').textContent = 'صفحة ٢ من ٢';
+      showView(rView, 3);
       $('final-attempts').textContent = escapes === 0 ? 'صفر (برافو عليك)' : `${toAr(escapes)} (تم التسجيل)`;
       $('final-rank').textContent = rankFor(escapes);
       $('final-loyalty').textContent = loyaltyFor(escapes);
+      $('share-status').textContent = '';
       animatePct();
       launchConfetti();
-      window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
     });
 
     function animatePct() {
-      const bar = $('pct-bar'), label = $('pct');
-      bar.style.width = '0%'; label.textContent = '٠٪';
+      const bar = $('pct-bar'), lbl = $('pct');
+      bar.style.width = '0%'; lbl.textContent = '٠٪';
       requestAnimationFrame(() => { bar.style.width = '100%'; });
-      if (reduceMotion) { label.textContent = '١٠٠٪'; return; }
+      if (reduceMotion) { lbl.textContent = '١٠٠٪'; return; }
       const start = performance.now(), dur = 1600;
       (function step(t) {
         const p = Math.min(1, (t - start) / dur);
-        label.textContent = toAr(Math.round(100 * (1 - Math.pow(1 - p, 3)))) + '٪';
+        lbl.textContent = toAr(Math.round(100 * (1 - Math.pow(1 - p, 3)))) + '٪';
         if (p < 1) requestAnimationFrame(step);
       })(start);
     }
 
-    $('reset-btn').addEventListener('click', () => {
+    function resetQuestion() {
       stopConfetti();
       escapes = 0; escaped = false; lastTime = 0;
       noBtn.textContent = noLabels[0];
@@ -294,10 +450,32 @@
       noSlot.appendChild(noBtn);
       yesBtn.style.transform = ''; yesBtn.style.boxShadow = '';
       counterWrap.classList.add('opacity-0', 'h-0', 'overflow-hidden');
-      rView.classList.add('hidden');
-      qView.classList.remove('hidden', 'view'); void qView.offsetWidth; qView.classList.add('view');
-      $('page-indicator').textContent = 'صفحة ١ من ٢';
-      yesBtn.focus();
+    }
+
+    $('reset-btn').addEventListener('click', () => { resetQuestion(); showView(qView, 2); yesBtn.focus(); });
+    $('logout-btn').addEventListener('click', () => {
+      resetQuestion();
+      $('brand-sub').textContent = 'استطلاع الرأي الرسمي · سري';
+      $('footer-dept').textContent = 'بوابة تقييم القيادات';
+      showView(lView, 1); deptIn.focus();
+    });
+
+    // رابط دعوة جاهز بالإدارة واسم المدير
+    $('share-btn').addEventListener('click', async () => {
+      const u = new URL(location.href.split('?')[0]);
+      u.searchParams.set('dept', ctx.dept);
+      if (ctx.mgr) u.searchParams.set('mgr', ctx.mgr);
+      const link = u.toString();
+      const text = `أنت مدعو للمشاركة في استطلاع تقييم أداء ${mgrTitle()}. سجّل دخولك وشارك برأيك:`;
+      const status = $('share-status');
+      try {
+        if (navigator.share) { await navigator.share({ title: 'بوابة تقييم القيادات', text, url: link }); status.textContent = 'تمت المشاركة'; return; }
+        await navigator.clipboard.writeText(`${text}\n${link}`);
+        status.textContent = 'تم نسخ رابط الدعوة — ابعته لزملائك';
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+        status.textContent = link;
+      }
     });
 
     window.addEventListener('resize', () => {
@@ -314,7 +492,7 @@
       if (reduceMotion) return;
       stopConfetti();
       canvas.width = innerWidth; canvas.height = innerHeight;
-      const ctx = canvas.getContext('2d'); if (!ctx) return;
+      const c2d = canvas.getContext('2d'); if (!c2d) return;
       const colors = ['#10b981', '#f59e0b', '#fbbf24', '#ec4899', '#3b82f6', '#8b5cf6', '#ef4444'];
       const n = innerWidth < 640 ? 110 : 180, parts = [];
       for (let i = 0; i < n; i++) {
@@ -327,13 +505,13 @@
       const start = performance.now(), dur = 4200;
       (function frame(now) {
         const t = now - start; let active = 0;
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        c2d.clearRect(0, 0, canvas.width, canvas.height);
         for (const p of parts) {
           p.vx *= 0.985; p.vy = p.vy * 0.985 + p.g; p.x += p.vx; p.y += p.vy; p.r += p.rs;
           if (t > dur * 0.65) p.o = Math.max(0, 1 - (t - dur * 0.65) / (dur * 0.35));
           if (p.y < canvas.height + 30 && p.o > 0.01) {
-            active++; ctx.save(); ctx.globalAlpha = p.o; ctx.translate(p.x, p.y); ctx.rotate(p.r * Math.PI / 180);
-            ctx.fillStyle = p.c; ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); ctx.restore();
+            active++; c2d.save(); c2d.globalAlpha = p.o; c2d.translate(p.x, p.y); c2d.rotate(p.r * Math.PI / 180);
+            c2d.fillStyle = p.c; c2d.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); c2d.restore();
           }
         }
         if (active && t < dur + 500) animId = requestAnimationFrame(frame); else stopConfetti();
@@ -341,7 +519,7 @@
     }
     function stopConfetti() {
       if (animId !== null) { cancelAnimationFrame(animId); animId = null; }
-      const ctx = canvas.getContext('2d'); if (ctx) ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const c2d = canvas.getContext('2d'); if (c2d) c2d.clearRect(0, 0, canvas.width, canvas.height);
     }
   })();
   </script>
